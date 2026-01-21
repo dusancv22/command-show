@@ -1,5 +1,6 @@
-﻿using System;
+﻿using System.Drawing;
 using Rhino;
+using Rhino.PlugIns;
 
 namespace Command_Show
 {
@@ -21,8 +22,26 @@ namespace Command_Show
         ///<summary>Gets the only instance of the Command_ShowPlugin plug-in.</summary>
         public static Command_ShowPlugin Instance { get; private set; }
 
-        // You can override methods here to change the plug-in behavior on
-        // loading and shut down, add options pages to the Rhino _Option command
-        // and maintain plug-in wide options in a document.
+        public override Rhino.PlugIns.PlugInLoadTime LoadTime => Rhino.PlugIns.PlugInLoadTime.AtStartup;
+
+        internal CommandOverlaySettings OverlaySettings { get; private set; }
+        internal CommandOverlayController OverlayController { get; private set; }
+
+        protected override LoadReturnCode OnLoad(ref string errorMessage)
+        {
+            OverlaySettings = CommandOverlaySettings.Load(Settings);
+            OverlayController = new CommandOverlayController(OverlaySettings);
+            OverlayController.Initialize();
+
+            Rhino.UI.Panels.RegisterPanel(this, typeof(CommandShowPanel), "Command Show", (Icon)null);
+            return LoadReturnCode.Success;
+        }
+
+        protected override void OnShutdown()
+        {
+            OverlayController?.Shutdown();
+            OverlayController = null;
+            base.OnShutdown();
+        }
     }
 }
