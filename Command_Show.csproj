@@ -15,10 +15,10 @@
   
   <PropertyGroup>
     <!-- Specifies information for Assembly and Yak -->
-    <Version>1.0</Version>
-    <Title>Command_Show</Title>
+    <Version>2.9.2</Version>
+    <Title>Command Show</Title>
     <Company>Command_Show Authors</Company>
-    <Description>Description of Command_Show</Description>
+    <Description>Displays the current Rhino command in a customizable viewport overlay.</Description>
   </PropertyGroup>
   
   <ItemGroup>
@@ -35,6 +35,12 @@
       <Private>false</Private>
     </Reference>
   </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="EmbeddedResources\plugin-utility.ico">
+      <LogicalName>Command_Show.EmbeddedResources.plugin-utility.ico</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
   
   <Target Name="BuildYakPackage" AfterTargets="DispatchToInnerBuilds">
     <PropertyGroup>
@@ -45,6 +51,9 @@
     </PropertyGroup>
     
     <Warning Text="Could not find Yak executable" Condition="$(YakExecutable) == ''" />
+
+    <!-- Do not package output left behind by the project's former Windows-only target. -->
+    <RemoveDir Directories="$(OutputPath)net7.0-windows" />
 
     <ItemGroup>
       <YakPackagesToDelete Include="$(OutputPath)\*.yak;$(OutputPath)\**\manifest.yml" />

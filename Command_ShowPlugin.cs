@@ -1,6 +1,8 @@
 ﻿using System.Drawing;
+using System.Reflection;
 using Rhino;
 using Rhino.PlugIns;
+using Rhino.UI;
 
 namespace Command_Show
 {
@@ -14,6 +16,8 @@ namespace Command_Show
     ///</summary>
     public class Command_ShowPlugin : Rhino.PlugIns.PlugIn
     {
+        private Icon _panelIcon;
+
         public Command_ShowPlugin()
         {
             Instance = this;
@@ -33,14 +37,26 @@ namespace Command_Show
             OverlayController = new CommandOverlayController(OverlaySettings);
             OverlayController.Initialize();
 
-            Rhino.UI.Panels.RegisterPanel(this, typeof(CommandShowPanel), "Command Show", (Icon)null);
+            var iconStream = Assembly.GetExecutingAssembly().GetManifestResourceStream(
+                "Command_Show.EmbeddedResources.plugin-utility.ico");
+            if (iconStream != null)
+            {
+                using (iconStream)
+                    _panelIcon = new Icon(iconStream);
+            }
+
+            Panels.RegisterPanel(this, typeof(CommandShowPanel), "Command Show", _panelIcon);
             return LoadReturnCode.Success;
         }
 
         protected override void OnShutdown()
         {
+            OverlaySettings?.Save(Settings);
+            SaveSettings();
             OverlayController?.Shutdown();
             OverlayController = null;
+            _panelIcon?.Dispose();
+            _panelIcon = null;
             base.OnShutdown();
         }
     }
