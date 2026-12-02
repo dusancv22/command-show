@@ -138,6 +138,7 @@ Known limits:
 - **Rhino 8 only.** The plugin is built against RhinoCommon 8.0. Rhino 7 is not supported, even though there is a `net48` build.
 - **One viewport at a time.** The overlay appears only in the active viewport.
 - **A few typefaces fall back to plain text.** Some typefaces in the panel are missing from Rhino's font list, mostly slanted "Oblique" styles. With those, the overlay shows upright regular text, sometimes in Arial. The panel preview still shows the chosen typeface. Bold and italic typefaces also show as regular text in layout details.
+- **Scaled view captures and display scaling.** In view captures at a different size or scale, the overlay is not scaled and lands away from its usual corner. The plugin has only been tested at 100% display scaling.
 - **Manual install.** The plugin is not on the Rhino Package Manager.
 
 ## License

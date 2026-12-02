@@ -174,7 +174,8 @@ namespace Command_Show
             root.AddRow(CreateGroup("Typography", typography));
             root.AddRow(CreateGroup("Background shape", background));
             root.AddRow(CreateGroup("Typed input row", typedInput));
-            root.AddRow(CreateGroup("Placement & timing", placement));
+            // "&&" shows a literal "&"; a single "&" marks a keyboard shortcut and is hidden.
+            root.AddRow(CreateGroup("Placement && timing", placement));
             root.AddSeparateRow(null, reset);
             root.AddRow(null);
 
