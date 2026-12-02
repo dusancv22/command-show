@@ -2,12 +2,7 @@
 
 A Rhino 8 plugin for Windows that shows the commands you run as a clean overlay in the viewport, so viewers of your tutorials and live classes can follow along.
 
-<!-- TODO screenshot: docs/images/hero.gif
-A 10 to 15 second recording, 800 to 1000 px wide, 10 to 15 fps, under 8 MB.
-Run Box, then FilletEdge, then Move. Show each command name, typed values and at least one held key.
-When the file is in place, replace this whole comment with:
 <img src="docs/images/hero.gif" alt="Rhino viewport with the Command Show overlay naming each command as a box is drawn, filleted and moved" width="100%">
--->
 
 ## What it does
 
@@ -29,23 +24,13 @@ It's made for Rhino teachers, YouTube creators and anyone who records Rhino work
 
 ## Screenshots
 
-<!-- TODO screenshot: docs/images/settings-panel.png
-The Command Show panel docked next to the viewport, about 1600 px wide, under 500 KB.
-When the file is in place, replace this whole comment with:
-<img src="docs/images/settings-panel.png" alt="Command Show settings panel docked next to a Rhino viewport, with the live preview at the top" width="100%">
+<img src="docs/images/settings-panel.png" alt="Command Show settings panel docked next to a Rhino viewport. The overlay in the viewport matches the panel's live preview." width="100%">
 
 The settings panel, docked next to the viewport.
--->
 
-<!-- TODO screenshot: docs/images/styles.png
-Three overlay styles side by side (dark pill, light, bordered), about 1600 px wide, under 500 KB.
-When the file is in place, replace this whole comment with:
-<img src="docs/images/styles.png" alt="Three Command Show overlay styles side by side: a dark pill, a light box and a bordered box" width="100%">
+<img src="docs/images/styles.png" alt="Three Command Show overlay styles side by side: a dark pill, a light box and a dark box with a white border" width="100%">
 
-Three styles made with the settings in the panel.
--->
-
-Screenshots will be added here.
+Three styles made by changing the overlay settings.
 
 ## How it works
 
@@ -152,6 +137,7 @@ Known limits:
 - **Windows only.** Typed input, held keys and the panel icon use Windows-only APIs. The plugin has not been tested on a Mac.
 - **Rhino 8 only.** The plugin is built against RhinoCommon 8.0. Rhino 7 is not supported, even though there is a `net48` build.
 - **One viewport at a time.** The overlay appears only in the active viewport.
+- **A few typefaces fall back to plain text.** Some typefaces in the panel are missing from Rhino's font list, mostly slanted "Oblique" styles. With those, the overlay shows upright regular text, sometimes in Arial. The panel preview still shows the chosen typeface. Bold and italic typefaces also show as regular text in layout details.
 - **Manual install.** The plugin is not on the Rhino Package Manager.
 
 ## License
