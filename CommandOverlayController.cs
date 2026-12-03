@@ -36,6 +36,7 @@ namespace Command_Show
             Command.BeginCommand += OnBeginCommand;
             Command.EndCommand += OnEndCommand;
             RhinoApp.KeyboardEvent += OnKeyboardEvent;
+            RhinoApp.Idle += OnFirstIdle;
             _mouseCallback.Enabled = true;
         }
 
@@ -43,6 +44,7 @@ namespace Command_Show
         {
             Command.BeginCommand -= OnBeginCommand;
             Command.EndCommand -= OnEndCommand;
+            RhinoApp.Idle -= OnFirstIdle;
             RhinoApp.KeyboardEvent -= OnKeyboardEvent;
             _mouseCallback.Enabled = false;
             _hideTimer.Stop();
@@ -50,6 +52,17 @@ namespace Command_Show
             _conduit.Enabled = false;
             _hideTimer.Dispose();
             _heldKeyTimer.Dispose();
+        }
+
+        // The plug-in loads while Rhino starts, and a KeyboardEvent subscription made that early
+        // receives no key events, so typed input never showed after a restart. Subscribing again
+        // once Rhino is idle makes it take effect. Removing first keeps exactly one subscription,
+        // so keys are never counted twice. This runs once, then unhooks itself.
+        private void OnFirstIdle(object sender, EventArgs e)
+        {
+            RhinoApp.Idle -= OnFirstIdle;
+            RhinoApp.KeyboardEvent -= OnKeyboardEvent;
+            RhinoApp.KeyboardEvent += OnKeyboardEvent;
         }
 
         internal void ApplySettings()
