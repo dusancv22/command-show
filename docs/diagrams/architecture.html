@@ -1,0 +1,195 @@
+<!doctype html>
+<!--
+  Command Show architecture diagram (source for the README image).
+  Render both PNGs with:  py -3 docs/diagrams/render.py
+  See docs/diagrams/README.md for details and the Lucide icon credit.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800">
+<title>Command Show architecture</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --panel: #eceef2;
+    --panel-line: #e0e3e9;
+    --panel-accent: #e9f0ff;
+    --panel-accent-line: #d3e1ff;
+    --card: #ffffff;
+    --card-line: #e2e5ea;
+    --title: #15171c;
+    --sub: #5c6370;
+    --label: #6a7180;
+    --label-accent: #0047cc;
+    --accent: #005bff;
+    --chip: #e6eeff;
+    --chip-icon: #005bff;
+    --pill: #ffffff;
+    --pill-line: #c6d7ff;
+    --pill-text: #0047cc;
+    --shadow: 0 1px 2px rgba(20, 24, 33, .06), 0 6px 16px -4px rgba(20, 24, 33, .12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1f26;
+      --panel: #232731;
+      --panel-line: #2d3240;
+      --panel-accent: #1e2842;
+      --panel-accent-line: #2a3c66;
+      --card: #2b303b;
+      --card-line: #383e4c;
+      --title: #f2f4f7;
+      --sub: #a7aebb;
+      --label: #8f97a6;
+      --label-accent: #8fb6ff;
+      --accent: #4d8dff;
+      --chip: rgba(77, 141, 255, .16);
+      --chip-icon: #86b0ff;
+      --pill: #1c1f26;
+      --pill-line: #35548a;
+      --pill-text: #a9c8ff;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 20px -6px rgba(0, 0, 0, .5);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body {
+    font-family: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #canvas { position: relative; width: 800px; height: 580px; background: var(--bg); }
+
+  .panel {
+    position: absolute;
+    border-radius: 22px;
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+  }
+  .panel.accent { background: var(--panel-accent); border-color: var(--panel-accent-line); }
+  .panel .label {
+    position: absolute; left: 16px; top: 14px;
+    font-size: 14px; line-height: 18px; font-weight: 600;
+    letter-spacing: .09em; text-transform: uppercase;
+    color: var(--label);
+  }
+  .panel.accent .label { color: var(--label-accent); }
+
+  .card {
+    position: absolute; width: 270px; height: 72px;
+    display: flex; align-items: center; gap: 14px;
+    padding: 0 14px 0 16px;
+    border-radius: 15px;
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    box-shadow: var(--shadow);
+  }
+  .chip {
+    flex: none; width: 40px; height: 40px; border-radius: 11px;
+    display: grid; place-items: center;
+    background: var(--chip); color: var(--chip-icon);
+  }
+  .chip.solid { background: var(--accent); color: #ffffff; }
+  .chip svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .title { font-size: 16px; line-height: 21px; font-weight: 600; color: var(--title); white-space: nowrap; }
+  .sub { font-size: 14px; line-height: 19px; color: var(--sub); white-space: nowrap; }
+
+  svg.wires { position: absolute; inset: 0; width: 800px; height: 580px; overflow: visible; }
+  .wire { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
+  .head { fill: var(--accent); stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; }
+
+  .pill {
+    position: absolute; transform: translate(-50%, -50%);
+    display: flex; align-items: center; gap: 7px;
+    height: 28px; padding: 0 12px;
+    border-radius: 999px;
+    background: var(--pill);
+    border: 1.5px solid var(--pill-line);
+    font-size: 14px; line-height: 1; font-weight: 600; color: var(--pill-text);
+    white-space: nowrap;
+  }
+  .pill.numbered { padding-left: 3px; }
+  .pill .n {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--accent); color: #ffffff;
+    font-size: 14px; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div id="canvas">
+
+  <!-- Groups -->
+  <div class="panel" style="left:24px; top:24px; width:302px; height:228px;"><div class="label">Inputs</div></div>
+  <div class="panel" style="left:24px; top:276px; width:302px; height:280px;"><div class="label">Settings</div></div>
+  <div class="panel accent" style="left:474px; top:116px; width:302px; height:440px;"><div class="label">Overlay</div></div>
+
+  <!-- Connectors (drawn under the cards and pills) -->
+  <svg class="wires" viewBox="0 0 800 580" aria-hidden="true">
+    <defs>
+      <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+        <path class="head" d="M1.5 1.5 L9 5 L1.5 8.5 Z"/>
+      </marker>
+    </defs>
+    <!-- 1: Rhino commands -> Overlay controller -->
+    <path class="wire" marker-end="url(#head)" d="M312 106 C400 106 400 176 488 176"/>
+    <!-- 2: Keyboard and mouse -> Overlay controller -->
+    <path class="wire" marker-end="url(#head)" d="M312 198 L488 198"/>
+    <!-- Saved settings -> Overlay controller -->
+    <path class="wire" marker-end="url(#head)" d="M312 358 C400 358 400 220 488 220"/>
+    <!-- Settings panel -> Saved settings -->
+    <path class="wire" marker-end="url(#head)" d="M175 464 L175 396"/>
+    <!-- 3: Overlay controller -> Display conduit -->
+    <path class="wire" marker-end="url(#head)" d="M625 236 L625 312"/>
+    <!-- 4: Display conduit -> Active viewport -->
+    <path class="wire" marker-end="url(#head)" d="M625 388 L625 464"/>
+  </svg>
+
+  <!-- Inputs -->
+  <div class="card" style="left:40px; top:70px;">
+    <div class="chip"><!-- lucide: terminal --><svg viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg></div>
+    <div><div class="title">Rhino commands</div><div class="sub">Start and end events</div></div>
+  </div>
+  <div class="card" style="left:40px; top:162px;">
+    <div class="chip"><!-- lucide: keyboard --><svg viewBox="0 0 24 24"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></div>
+    <div><div class="title">Keyboard and mouse</div><div class="sub">Typed input, held keys, clicks</div></div>
+  </div>
+
+  <!-- Settings -->
+  <div class="card" style="left:40px; top:322px;">
+    <div class="chip"><!-- lucide: save --><svg viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></div>
+    <div><div class="title">Saved settings</div><div class="sub">Stored by Rhino</div></div>
+  </div>
+  <div class="card" style="left:40px; top:466px;">
+    <div class="chip"><!-- lucide: sliders-horizontal --><svg viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></div>
+    <div><div class="title">Settings panel</div><div class="sub">With a live preview</div></div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="card" style="left:490px; top:162px;">
+    <div class="chip solid"><!-- lucide: timer --><svg viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></div>
+    <div><div class="title">Overlay controller</div><div class="sub">What to show, when to hide</div></div>
+  </div>
+  <div class="card" style="left:490px; top:314px;">
+    <div class="chip"><!-- lucide: layers --><svg viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></div>
+    <div><div class="title">Display conduit</div><div class="sub">Draws over the viewport</div></div>
+  </div>
+  <div class="card" style="left:490px; top:466px;">
+    <div class="chip"><!-- lucide: monitor --><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></div>
+    <div><div class="title">Active viewport</div><div class="sub">Where viewers see it</div></div>
+  </div>
+
+  <!-- Connector labels -->
+  <div class="pill numbered" style="left:400px; top:141px;"><span class="n">1</span>Start / end</div>
+  <div class="pill numbered" style="left:400px; top:198px;"><span class="n">2</span>While running</div>
+  <div class="pill" style="left:400px; top:289px;">Look, timing</div>
+  <div class="pill" style="left:175px; top:430px;">Saves</div>
+  <div class="pill numbered" style="left:625px; top:274px;"><span class="n">3</span>What to draw</div>
+  <div class="pill numbered" style="left:625px; top:426px;"><span class="n">4</span>Draws</div>
+
+</div>
+</body>
+</html>

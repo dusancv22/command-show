@@ -38,15 +38,10 @@ The plugin loads when Rhino starts and listens for commands starting and ending.
 
 The settings panel updates the same settings the overlay reads, so changes show up straight away. Rhino stores them with the plugin's settings.
 
-```mermaid
-flowchart LR
-    commands["Rhino commands<br/>start and end"] --> controller["Overlay controller"]
-    input["Typed input, held keys<br/>and mouse clicks"] --> controller
-    panel["Settings panel"] --> settings["Saved settings"]
-    settings --> controller
-    controller --> conduit["Display conduit"]
-    conduit --> viewport["Active viewport"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.png">
+  <img src="docs/images/architecture-light.png" alt="Rhino command start and end events, plus keyboard and mouse input while a command runs, go to the overlay controller, which also reads the saved settings from the settings panel. The display conduit gets what to draw from the controller and draws the overlay in the active viewport." width="100%">
+</picture>
 
 Typed input is cleared when you press Enter, Space or Esc, when you click in a viewport, and when the command ends. Ctrl and Alt shortcuts, such as Ctrl+C, are not added to it. The plugin holds typed input in memory only to display it. It does not save it to disk or send it anywhere.
 
